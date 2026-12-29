@@ -63,6 +63,7 @@ class FrameStruct:
 
     def to_bytes(self):
         RESERVED_BYTE = bytes(1) #using a byte instead of designated bit, mostly for simplicity at the moment
+        # using reserved byte instead of reserved bit (as in spec) cuts stream identifier down 7 bits, making it 3 bytes.
 
         return self.FRAME_DATA_LENGTH + self.FRAME_TYPE + self.FRAME_FLAGS + RESERVED_BYTE + self.STREAM_IDENTIFIER + self.DATA
     
