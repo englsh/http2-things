@@ -115,7 +115,7 @@ class Frame:
 
     def _frame_type_to_byte(self, frameType: str) -> bytes:
         lookup = self.FRAME_TYPES.get(frameType)
-        if lookup: 
+        if not lookup == None: 
             return int.to_bytes(lookup, length=1, byteorder="big")
 
     def _calculate_frame_len(self, data: bytes) -> bytes:
